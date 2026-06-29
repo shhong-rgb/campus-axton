@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus AX-Ton 학교별 교육일정</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+    background: #f7f7f5;
+    color: #1a1a1a;
+    padding: 24px 20px;
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  .notice {
+    font-size: 13px;
+    color: #7a5a00;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .region-block {
+    margin-bottom: 8px;
+    border: 1px solid #e5e5e3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .region-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    cursor: pointer;
+    background: #fafaf8;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .region-header:hover { background: #f0f0ec; }
+
+  .region-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .region-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  .region-count {
+    font-size: 11px;
+    color: #1a56db;
+    background: #ebf5ff;
+    border-radius: 20px;
+    padding: 2px 9px;
+    font-weight: 500;
+  }
+
+  .chevron {
+    font-size: 18px;
+    color: #aaa;
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+
+  .chevron.open { transform: rotate(180deg); }
+
+  .region-body {
+    display: none;
+    border-top: 1px solid #e5e5e3;
+  }
+
+  .region-body.open { display: block; }
+
+  .col-headers {
+    display: grid;
+    grid-template-columns: 150px 110px 1fr;
+    padding: 7px 16px;
+    gap: 12px;
+    background: #f7f7f5;
+    border-bottom: 1px solid #e5e5e3;
+  }
+
+  .col-header {
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+
+  .school-row {
+    display: grid;
+    grid-template-columns: 150px 110px 1fr;
+    align-items: start;
+    padding: 12px 16px;
+    gap: 12px;
+    border-bottom: 1px solid #f0f0ec;
+  }
+
+  .school-row:last-child { border-bottom: none; }
+
+  .school-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1.4;
+  }
+
+  .school-loc {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 2px;
+  }
+
+  .school-time {
+    font-size: 12px;
+    color: #555;
+    padding-top: 2px;
+  }
+
+  .dates-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .date-pill {
+    font-size: 11px;
+    color: #444;
+    background: #f4f4f2;
+    border: 1px solid #e0e0dd;
+    border-radius: 5px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+
+  .date-pill.tbd {
+    color: #aaa;
+    font-style: italic;
+    background: #fafaf8;
+    border-color: #eee;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="notice">
+    ⚠️ 학교별 교육 시간 및 날짜가 상이합니다. 본인 신청 대학의 일정을 반드시 확인하세요.
+  </div>
+
+  <!-- 강원권 -->
+  <div class="region-block">
+    <div class="region-header" onclick="toggle(this)">
+      <div class="region-left">
+        <span class="region-name">강원권</span>
+        <span class="region-count">2개교</span>
+      </div>
+      <span class="chevron">&#8964;</span>
+    </div>
+    <div class="region-body">
+      <div class="col-headers">
+        <span class="col-header">대학</span>
+        <span class="col-header">교육 시간</span>
+        <span class="col-header">회차별 일정</span>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">강원대학교</div><div class="school-loc">춘천</div></div>
+        <div class="school-time">13:00~17:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/4(화)</span><span class="date-pill">2차 8/7(금)</span><span class="date-pill">3차 8/11(화)</span><span class="date-pill">4차 8/14(금)</span><span class="date-pill">5차 8/18(화)</span><span class="date-pill">6차 8/21(금)</span><span class="date-pill">7차 8/25(화)</span><span class="date-pill">8차 8/28(금)</span>
+        </div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">상지대학교</div><div class="school-loc">원주</div></div>
+        <div class="school-time">10:00~14:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/3(월)</span><span class="date-pill">2차 8/6(목)</span><span class="date-pill">3차 8/10(월)</span><span class="date-pill">4차 8/13(목)</span><span class="date-pill">5차 8/18(화)</span><span class="date-pill">6차 8/20(목)</span><span class="date-pill">7차 8/24(월)</span><span class="date-pill">8차 8/27(목)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 경남권 -->
+  <div class="region-block">
+    <div class="region-header" onclick="toggle(this)">
+      <div class="region-left">
+        <span class="region-name">경남권</span>
+        <span class="region-count">2개교</span>
+      </div>
+      <span class="chevron">&#8964;</span>
+    </div>
+    <div class="region-body">
+      <div class="col-headers">
+        <span class="col-header">대학</span>
+        <span class="col-header">교육 시간</span>
+        <span class="col-header">회차별 일정</span>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">경상국립대학교</div><div class="school-loc">진주</div></div>
+        <div class="school-time">10:00~14:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/4(화)</span><span class="date-pill">2차 8/7(금)</span><span class="date-pill">3차 8/11(화)</span><span class="date-pill">4차 8/14(금)</span><span class="date-pill">5차 8/18(화)</span><span class="date-pill">6차 8/21(금)</span><span class="date-pill">7차 8/25(화)</span><span class="date-pill">8차 8/28(금)</span>
+        </div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">부산대학교</div><div class="school-loc">부산</div></div>
+        <div class="school-time">13:00~17:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/3(월)</span><span class="date-pill">2차 8/5(수)</span><span class="date-pill">3차 8/7(금)</span><span class="date-pill">4차 8/10(월)</span><span class="date-pill">5차 8/12(수)</span><span class="date-pill">6차 8/14(금)</span><span class="date-pill">7차 8/28(금)</span><span class="date-pill">8차 8/31(월)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 경북권 -->
+  <div class="region-block">
+    <div class="region-header" onclick="toggle(this)">
+      <div class="region-left">
+        <span class="region-name">경북권</span>
+        <span class="region-count">3개교</span>
+      </div>
+      <span class="chevron">&#8964;</span>
+    </div>
+    <div class="region-body">
+      <div class="col-headers">
+        <span class="col-header">대학</span>
+        <span class="col-header">교육 시간</span>
+        <span class="col-header">회차별 일정</span>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">대구가톨릭대학교</div><div class="school-loc">경산</div></div>
+        <div class="school-time">13:00~17:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/4(화)</span><span class="date-pill">2차 8/6(목)</span><span class="date-pill">3차 8/11(화)</span><span class="date-pill">4차 8/13(목)</span><span class="date-pill">5차 8/18(화)</span><span class="date-pill">6차 8/20(목)</span><span class="date-pill">7차 8/25(화)</span><span class="date-pill">8차 8/27(목)</span>
+        </div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">영남대학교</div><div class="school-loc">경산</div></div>
+        <div class="school-time">13:00~17:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/4(화)</span><span class="date-pill">2차 8/7(금)</span><span class="date-pill">3차 8/11(화)</span><span class="date-pill">4차 8/14(금)</span><span class="date-pill">5차 8/18(화)</span><span class="date-pill">6차 8/21(금)</span><span class="date-pill">7차 8/25(화)</span><span class="date-pill">8차 8/28(금)</span>
+        </div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">한동대학교</div><div class="school-loc">포항</div></div>
+        <div class="school-time">13:00~17:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/4(화)</span><span class="date-pill">2차 8/6(목)</span><span class="date-pill">3차 8/11(화)</span><span class="date-pill">4차 8/13(목)</span><span class="date-pill">5차 8/18(화)</span><span class="date-pill">6차 8/20(목)</span><span class="date-pill">7차 8/25(화)</span><span class="date-pill">8차 8/27(목)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 충청권 -->
+  <div class="region-block">
+    <div class="region-header" onclick="toggle(this)">
+      <div class="region-left">
+        <span class="region-name">충청권</span>
+        <span class="region-count">5개교</span>
+      </div>
+      <span class="chevron">&#8964;</span>
+    </div>
+    <div class="region-body">
+      <div class="col-headers">
+        <span class="col-header">대학</span>
+        <span class="col-header">교육 시간</span>
+        <span class="col-header">회차별 일정</span>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">대전대학교</div><div class="school-loc">대전</div></div>
+        <div class="school-time">10:00~14:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/4(화)</span><span class="date-pill">2차 8/6(목)</span><span class="date-pill">3차 8/11(화)</span><span class="date-pill">4차 8/13(목)</span><span class="date-pill">5차 8/18(화)</span><span class="date-pill">6차 8/20(목)</span><span class="date-pill">7차 8/25(화)</span><span class="date-pill">8차 8/27(목)</span>
+        </div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">충남대학교</div><div class="school-loc">대전</div></div>
+        <div class="school-time">13:00~17:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/3(월)</span><span class="date-pill">2차 8/5(수)</span><span class="date-pill">3차 8/10(월)</span><span class="date-pill">4차 8/12(수)</span><span class="date-pill">5차 8/17(월)</span><span class="date-pill">6차 8/19(수)</span><span class="date-pill">7차 8/24(월)</span><span class="date-pill">8차 8/26(수)</span>
+        </div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">한국기술교육대학교</div><div class="school-loc">천안</div></div>
+        <div class="school-time">10:00~14:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/5(수)</span><span class="date-pill">2차 8/7(금)</span><span class="date-pill">3차 8/12(수)</span><span class="date-pill">4차 8/14(금)</span><span class="date-pill">5차 8/19(수)</span><span class="date-pill">6차 8/21(금)</span><span class="date-pill">7차 8/26(수)</span><span class="date-pill">8차 8/28(금)</span>
+        </div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">건국대학교 글로컬</div><div class="school-loc">충주</div></div>
+        <div class="school-time">-</div>
+        <div class="dates-wrap"><span class="date-pill tbd">일정 미정</span></div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">상명대학교</div><div class="school-loc">천안 (논의 중)</div></div>
+        <div class="school-time">-</div>
+        <div class="dates-wrap"><span class="date-pill tbd">논의 중</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 호남권 -->
+  <div class="region-block">
+    <div class="region-header" onclick="toggle(this)">
+      <div class="region-left">
+        <span class="region-name">호남권</span>
+        <span class="region-count">2개교</span>
+      </div>
+      <span class="chevron">&#8964;</span>
+    </div>
+    <div class="region-body">
+      <div class="col-headers">
+        <span class="col-header">대학</span>
+        <span class="col-header">교육 시간</span>
+        <span class="col-header">회차별 일정</span>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">전주대학교</div><div class="school-loc">전주</div></div>
+        <div class="school-time">10:00~14:00</div>
+        <div class="dates-wrap">
+          <span class="date-pill">1차 8/3(월)</span><span class="date-pill">2차 8/6(목)</span><span class="date-pill">3차 8/10(월)</span><span class="date-pill">4차 8/13(목)</span><span class="date-pill">5차 8/18(화)</span><span class="date-pill">6차 8/20(목)</span><span class="date-pill">7차 8/24(월)</span><span class="date-pill">8차 8/27(목)</span>
+        </div>
+      </div>
+      <div class="school-row">
+        <div><div class="school-name">원광대학교</div><div class="school-loc">익산</div></div>
+        <div class="school-time">-</div>
+        <div class="dates-wrap"><span class="date-pill tbd">일정 미정</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+</script>
+</body>
+</html>
